@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Tamunominini Bob-Manuel — Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; }
+    .page { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: clamp(1rem, 5vw, 4rem); position: relative; isolation: isolate; overflow: hidden; }
+    #particles { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+    .profile-card { width: min(100%, 38rem); padding: clamp(1.5rem, 5vw, 3.25rem); border: 1px solid rgb(148 163 184 / .28); border-radius: 1.75rem; background: rgb(255 255 255 / .78); box-shadow: 0 1.5rem 5rem rgb(15 23 42 / .12); backdrop-filter: blur(18px); transform-style: preserve-3d; transition: transform 180ms ease-out, background-color 250ms ease, border-color 250ms ease, box-shadow 250ms ease; }
+    .dark .profile-card { background: rgb(15 23 42 / .76); border-color: rgb(148 163 184 / .2); box-shadow: 0 1.5rem 5rem rgb(0 0 0 / .28); }
+    .eyebrow { letter-spacing: .16em; }
+    .skill-chip { border: 1px solid rgb(99 102 241 / .16); background: rgb(99 102 241 / .08); }
+    .dark .skill-chip { border-color: rgb(129 140 248 / .23); background: rgb(129 140 248 / .12); }
+    button { font: inherit; }
+    @media (hover: none), (pointer: coarse) { .profile-card { transform: none !important; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  </style>
+  <script>
+    (() => {
+      const readCookie = () => { const m = document.cookie.match(/(?:^|; )profile-theme=(light|dark)(?:;|$)/); return m ? m[1] : null; };
+      let saved = null;
+      try { saved = readCookie(); } catch (_) {}
+      if (!saved) { try { const value = localStorage.getItem('profile-theme'); if (value === 'light' || value === 'dark') saved = value; } catch (_) {} }
+      const initial = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.classList.toggle('dark', initial === 'dark');
+      document.documentElement.dataset.theme = initial;
+      window.__profileThemeSaved = Boolean(saved);
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+  <main class="page bg-gradient-to-br from-indigo-50 via-slate-50 to-cyan-50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <article class="profile-card" id="profileCard">
+      <header class="flex items-start justify-between gap-4">
+        <div>
+          <p class="eyebrow mb-3 text-xs font-semibold uppercase text-indigo-600 dark:text-indigo-300">Personal profile</p>
+          <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Hello, I’m</p>
+        </div>
+        <button id="themeToggle" type="button" aria-label="Switch to dark mode" class="grid size-11 shrink-0 place-items-center rounded-full border border-slate-200 bg-white/70 text-lg shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-800/80" title="Toggle color theme">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+        </button>
+      </header>
+      <section class="mt-7">
+        <h1 class="text-[clamp(2rem,7vw,3.5rem)] font-bold leading-[1.05] tracking-tight text-slate-950 dark:text-white">Tamunominini<br class="hidden sm:block"> Bob-Manuel</h1>
+        <p class="mt-4 text-lg font-medium text-slate-600 dark:text-slate-300">Software Engineer</p>
+        <p class="mt-5 max-w-prose text-sm leading-7 text-slate-600 dark:text-slate-400">I build thoughtful, reliable digital experiences with modern tools and a focus on the details that make software feel right.</p>
+      </section>
+      <section class="mt-8" aria-labelledby="skills-heading">
+        <h2 id="skills-heading" class="mb-3 text-xs font-semibold uppercase tracking-[.14em] text-slate-500 dark:text-slate-400">Technical skills</h2>
+        <ul class="flex flex-wrap gap-2.5">
+          <li class="skill-chip rounded-full px-4 py-2 text-sm font-semibold text-indigo-700 dark:text-indigo-200">Next.js</li>
+          <li class="skill-chip rounded-full px-4 py-2 text-sm font-semibold text-indigo-700 dark:text-indigo-200">TypeScript</li>
+          <li class="skill-chip rounded-full px-4 py-2 text-sm font-semibold text-indigo-700 dark:text-indigo-200">PostgreSQL</li>
+        </ul>
+      </section>
+      <footer class="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-6 dark:border-slate-700/80">
+        <div>
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Want to get in touch?</p>
+          <p class="mt-1 text-sm font-semibold">hello@example.com</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="copyStatus" class="text-xs text-emerald-700 dark:text-emerald-300" role="status" aria-live="polite"></span>
+          <button id="copyEmail" type="button" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 dark:focus:ring-offset-slate-900">Copy email</button>
+        </div>
+      </footer>
+    </article>
+    <p class="absolute bottom-4 text-center text-xs text-slate-500/80 dark:text-slate-400/80">Designed with care · <span id="themeSource"></span></p>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const toggle = document.getElementById('themeToggle');
+      const icon = document.getElementById('themeIcon');
+      const themeSource = document.getElementById('themeSource');
+      function setTheme(theme, persist = true) {
+        root.classList.toggle('dark', theme === 'dark'); root.dataset.theme = theme;
+        icon.textContent = theme === 'dark' ? '☀' : '☾';
+        toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        themeSource.textContent = window.__profileThemeSaved ? 'preference saved' : 'system theme';
+        if (persist) {
+          let cookieWorked = false;
+          try { document.cookie = `profile-theme=${theme}; Max-Age=31536000; Path=/; SameSite=Lax`; cookieWorked = document.cookie.includes(`profile-theme=${theme}`); } catch (_) {}
+          if (!cookieWorked) { try { localStorage.setItem('profile-theme', theme); } catch (_) {} }
+          window.__profileThemeSaved = true; themeSource.textContent = cookieWorked ? 'preference saved in cookie' : 'preference saved locally';
+        }
+        if (window.updateParticleTheme) window.updateParticleTheme();
+      }
+      setTheme(root.dataset.theme, false);
+      toggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+      const email = 'hello@example.com';
+      const copyButton = document.getElementById('copyEmail');
+      const copyStatus = document.getElementById('copyStatus');
+      copyButton.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(email);
+          else { const field = document.createElement('textarea'); field.value = email; field.style.position = 'fixed'; field.style.opacity = '0'; document.body.appendChild(field); field.select(); document.execCommand('copy'); field.remove(); }
+          copyStatus.textContent = 'Email copied!';
+        } catch (_) { copyStatus.textContent = 'Copy unavailable'; }
+        setTimeout(() => { copyStatus.textContent = ''; }, 2200);
+      });
+
+      const card = document.getElementById('profileCard');
+      if (!reducedMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        card.addEventListener('pointermove', (event) => {
+          const rect = card.getBoundingClientRect(); const x = (event.clientX - rect.left) / rect.width - .5; const y = (event.clientY - rect.top) / rect.height - .5;
+          card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${y * -5}deg) translateY(-2px)`;
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      }
+
+      if (window.THREE && !reducedMotion) {
+        const canvas = document.getElementById('particles');
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+        const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(50, 1, .1, 100); camera.position.z = 12;
+        const count = 100; const positions = new Float32Array(count * 3);
+        for (let i = 0; i < count; i++) { positions[i*3] = (Math.random() - .5) * 19; positions[i*3+1] = (Math.random() - .5) * 12; positions[i*3+2] = (Math.random() - .5) * 9; }
+        const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const material = new THREE.PointsMaterial({ color: 0x6366f1, size: .045, transparent: true, opacity: .55, sizeAttenuation: true });
+        const particles = new THREE.Points(geometry, material); scene.add(particles);
+        function resize() { const w = canvas.clientWidth || innerWidth; const h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+        window.addEventListener('resize', resize); resize();
+        window.updateParticleTheme = () => { material.color.set(root.classList.contains('dark') ? 0xa5b4fc : 0x6366f1); material.opacity = root.classList.contains('dark') ? .7 : .52; };
+        function animate() { particles.rotation.y += .0007; particles.rotation.x = Math.sin(performance.now() * .00012) * .025; renderer.render(scene, camera); requestAnimationFrame(animate); }
+        animate();
+      }
+    })();
+  </script>
+</body>
+</html>
